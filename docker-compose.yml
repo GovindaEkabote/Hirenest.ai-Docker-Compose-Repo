@@ -1,0 +1,498 @@
+
+services:
+  # Database for User Service
+
+  conpanydb:
+    image: postgres:16
+    container_name: company-service-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: MyNewPassword123
+      POSTGRES_DB: company_service_db
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - conpanydb_data:/var/lib/postgresql/data
+      - ./init/conpanydb:/docker-entrypoint-initdb.d:ro
+    networks:
+      - postgres_network
+    ports:
+      - "5434:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 1m
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+  jobprotalpreferencesdb:
+    image: postgres:16
+    container_name: job-portal-preferences-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: MyNewPassword123
+      POSTGRES_DB: job_portal_preferences_db
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - jobprotalpreferencesdb_data:/var/lib/postgresql/data
+      - ./init/jobprotalpreferencesdb:/docker-entrypoint-initdb.d:ro
+    networks:
+      - postgres_network
+    ports:
+      - "5435:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 1m
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+  userdb:
+    image: postgres:16
+    container_name: user-service-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: MyNewPassword123
+      POSTGRES_DB: user_service_db
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - userdb_data:/var/lib/postgresql/data
+      - ./init/userdb:/docker-entrypoint-initdb.d:ro
+    networks:
+      - postgres_network
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 1m
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+  jobportalservicedb:
+    image: postgres:16
+    container_name: job-portal-service-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: MyNewPassword123
+      POSTGRES_DB: job_portal_service_db
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - jobportalservicedb_data:/var/lib/postgresql/data
+      - ./init/jobportalservicedb:/docker-entrypoint-initdb.d:ro
+    networks:
+      - postgres_network
+    ports:
+      - "5436:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 1m
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+  jobservicedb:
+    image: postgres:16
+    container_name: job-service-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: MyNewPassword123
+      POSTGRES_DB: job_service_db
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - jobservicedb_data:/var/lib/postgresql/data
+      - ./init/jobservicedb:/docker-entrypoint-initdb.d:ro
+    networks:
+      - postgres_network
+    ports:
+      - "5437:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 1m
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+  resumedb:
+    image: postgres:16
+    container_name: resume-service-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: MyNewPassword123
+      POSTGRES_DB: resume_service_db
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - resumedb_data:/var/lib/postgresql/data
+      - ./init/resumedb:/docker-entrypoint-initdb.d:ro
+    networks:
+      - postgres_network
+    ports:
+      - "5438:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 1m
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+# SPRING CLOUD
+  # Service Registry
+  descovery:
+    image: govindaekabote/hirenest-ai-service-registry:latest
+    container_name: hirenest-ai-service-registry
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.5
+    ports:
+      - "8761:8761"
+    networks:
+      - postgres_network
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:8761/actuator/health || exit 1" ]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 60s
+  # Config Service
+  config-service:
+    image: govindaekabote/hirenest-ai-config-server:latest
+    container_name: hirenest-ai-config-server
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.5
+    ports:
+      - "8888:8888"
+    depends_on:
+      descovery:
+        condition: service_healthy
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://descovery:8761/eureka/
+    networks:
+      - postgres_network
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:8888/actuator/health || exit 1" ]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 60s
+  # API GateWay
+  gateway:
+    image: govindaekabote/job-portal.cloud:latest
+    container_name: hirenest-ai-api-gateway
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.5
+    ports:
+      - "5000:5000"
+    depends_on:
+      config-service:
+        condition: service_healthy
+    environment:
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-service:8888
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://descovery:8761/eureka/
+    networks:
+      - postgres_network
+
+# Business Services
+  # Company Service
+  company-service:
+    image: govindaekabote/hirenest-ai-company-service:latest
+    container_name: hirenest-ai-company-service
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.5
+    ports:
+      - "8082:8082"
+    depends_on:
+      conpanydb:
+        condition: service_healthy
+      config-service:
+        condition: service_healthy
+      descovery:
+        condition: service_healthy
+    networks:
+      - postgres_network
+    environment:
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-service:8888
+      SPRING_DATASOURCE_URL: jdbc:postgresql://conpanydb:5432/company_service_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: MyNewPassword123
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://descovery:8761/eureka/
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8082/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 60s
+  # Job Portal Preferences Service
+  job-portal-preferences:
+    image: govindaekabote/hirenest-ai-job-portal-preferences:latest
+    container_name: hirenest-ai-job-portal-preferences
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.5
+    ports:
+      - "8086:8086"
+    depends_on:
+      jobprotalpreferencesdb:
+        condition: service_healthy
+      config-service:
+        condition: service_healthy
+      descovery:
+        condition: service_healthy
+    networks:
+      - postgres_network
+    environment:
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-service:8888
+      SPRING_DATASOURCE_URL: jdbc:postgresql://jobprotalpreferencesdb:5432/job_portal_preferences_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: MyNewPassword123
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://descovery:8761/eureka/
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:8086/actuator/health || exit 1" ]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 60s
+  # Job Portal Service
+  job-portal:
+    image: govindaekabote/hirenest-ai-job-portal-service:latest
+    container_name: hirenest-ai-job-portal-service
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.5
+    ports:
+      - "8085:8085"
+    depends_on:
+      jobportalservicedb:
+        condition: service_healthy
+      config-service:
+        condition: service_healthy
+      descovery:
+        condition: service_healthy
+    networks:
+      - postgres_network
+    environment:
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-service:8888
+      SPRING_DATASOURCE_URL: jdbc:postgresql://jobportalservicedb:5432/job_portal_service_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: MyNewPassword123
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://descovery:8761/eureka/
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:8085/actuator/health || exit 1" ]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 60s
+  # Job  Service
+  job-service:
+    image: govindaekabote/hirenest-ai-job-service:latest
+    container_name: hirenest-ai-job-service
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.5
+    ports:
+      - "8083:8083"
+    depends_on:
+      jobservicedb:
+        condition: service_healthy
+      config-service:
+        condition: service_healthy
+      descovery:
+        condition: service_healthy
+    networks:
+      - postgres_network
+    environment:
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-service:8888
+      SPRING_DATASOURCE_URL: jdbc:postgresql://jobservicedb:5432/job_service_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: MyNewPassword123
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://descovery:8761/eureka/
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:8083/actuator/health || exit 1" ]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 60s
+  # resume  Service
+  resume-service:
+    image: govindaekabote/hirenest-ai-resume-service:latest
+    container_name: hirenest-ai-resume-service
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.5
+    ports:
+      - "8084:8084"
+    depends_on:
+      resumedb:
+        condition: service_healthy
+      config-service:
+        condition: service_healthy
+      descovery:
+        condition: service_healthy
+    networks:
+      - postgres_network
+    environment:
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-service:8888
+      SPRING_DATASOURCE_URL: jdbc:postgresql://resumedb:5432/resume_service_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: MyNewPassword123
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://descovery:8761/eureka/
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:8084/actuator/health || exit 1" ]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 60s
+  # AI  Service
+  ai-service:
+    image: govindaekabote/hirenest-ai-service:latest
+    container_name: hirenest-ai-service
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.5
+    ports:
+      - "8087:8087"
+    depends_on:
+      config-service:
+        condition: service_healthy
+      descovery:
+        condition: service_healthy
+    networks:
+      - postgres_network
+    environment:
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-service:8888
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://descovery:8761/eureka/
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:8087/actuator/health || exit 1" ]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 60s
+  # user  Service
+  user-service:
+    image: govindaekabote/hirenest-ai-user-service:latest
+    container_name: hirenest-ai-user-service
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.5
+    ports:
+      - "8081:8081"
+    depends_on:
+      userdb:
+        condition: service_healthy
+      config-service:
+        condition: service_healthy
+      descovery:
+        condition: service_healthy
+    networks:
+      - postgres_network
+    environment:
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-service:8888
+      SPRING_DATASOURCE_URL: jdbc:postgresql://userdb:5432/user_service_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: MyNewPassword123
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://descovery:8761/eureka/
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health || exit 1" ]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 60s
+
+networks:
+  postgres_network:
+    driver: bridge
+
+volumes:
+  userdb_data:
+  conpanydb_data:
+  jobprotalpreferencesdb_data:
+  jobportalservicedb_data:
+  jobservicedb_data:
+  resumedb_data:
+    driver: local
+
+
+
