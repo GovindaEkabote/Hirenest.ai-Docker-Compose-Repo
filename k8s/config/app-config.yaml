@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: hirenest
+data:
+  CONFIG_SERVER_URL: "http://config-service:8888"
+  SPRING_CONFIG_IMPORT: "optional:configserver:http://config-service:8888"
+  EUREKA_URL: "http://descovery:8761/eureka/"
+  EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://descovery:8761/eureka/"
+  EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+  JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=65"

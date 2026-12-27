@@ -1,0 +1,75 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: company-service
+  namespace: hirenest
+spec:
+  selector:
+    app: company-service
+  ports:
+    - port: 8082
+      targetPort: 8082
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: company-service
+  namespace: hirenest
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: company-service
+  template:
+    metadata:
+      labels:
+        app: company-service
+    spec:
+      enableServiceLinks: false
+      initContainers:
+        - name: wait-conpanydb
+          image: busybox:1.36
+          command: ["sh", "-c", "until nc -z conpanydb 5432; do echo waiting for conpanydb; sleep 3; done"]
+        - name: wait-config-service
+          image: busybox:1.36
+          command: ["sh", "-c", "until nc -z config-service 8888; do echo waiting for config-service; sleep 3; done"]
+        - name: wait-descovery
+          image: busybox:1.36
+          command: ["sh", "-c", "until nc -z descovery 8761; do echo waiting for descovery; sleep 3; done"]
+      containers:
+        - name: company-service
+          image: govindaekabote/hirenest-ai-company-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8082
+          envFrom:
+            - configMapRef:
+                name: app-config
+          env:
+            - name: SERVER_PORT
+              value: "8082"
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://conpanydb:5432/company_service_db
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: POSTGRES_USER
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: POSTGRES_PASSWORD
+          startupProbe:
+            tcpSocket: {port: 8082}
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket: {port: 8082}
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: 8082}
+            periodSeconds: 20
+          resources:
+            requests: {cpu: 100m, memory: 384Mi}
+            limits: {cpu: "1", memory: 768Mi}

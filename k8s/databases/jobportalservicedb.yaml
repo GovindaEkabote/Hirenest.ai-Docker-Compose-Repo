@@ -1,0 +1,82 @@
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: jobportalservicedb
+  namespace: hirenest
+spec:
+  selector:
+    app: jobportalservicedb
+  ports:
+    - port: 5432
+      targetPort: 5432
+  clusterIP: None
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: jobportalservicedb
+  namespace: hirenest
+spec:
+  serviceName: jobportalservicedb
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jobportalservicedb
+  template:
+    metadata:
+      labels:
+        app: jobportalservicedb
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: POSTGRES_PASSWORD
+            - name: POSTGRES_DB
+              value: job_portal_service_db
+            - name: POSTGRES_INITDB_ARGS
+              value: "--encoding=UTF8 --locale=C"
+          volumeMounts:
+            - name: jobportalservicedb-data
+              mountPath: /var/lib/postgresql/data
+            - name: init-scripts
+              mountPath: /docker-entrypoint-initdb.d
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 500m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+      volumes:
+        - name: init-scripts
+          configMap:
+            name: jobportalservicedb-init
+  volumeClaimTemplates:
+    - metadata:
+        name: jobportalservicedb-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 5Gi
